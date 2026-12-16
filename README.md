@@ -38,15 +38,21 @@ El destinatario es `info@dakude.es`. Se informa de éxito solo cuando el servido
 
 La protección básica incluye validación del servidor, límite de tamaño, comprobación del origen, campo trampa y ventanas de limitación y deduplicación en memoria. Son límites por proceso; si se despliega con varias réplicas, añade límites en el proxy o el alojamiento.
 
-## Despliegue futuro
+## Despliegue
 
-1. Elige un alojamiento con Node.js 24 que permita salida al servidor SMTP seleccionado. Un alojamiento exclusivamente estático no puede ejecutar el formulario.
-2. Ejecuta `npm ci` y `npm run build` durante la compilación. Arranca el servicio con `npm start` y configura `HOST` y `PORT` según el alojamiento. Conserva `dist/` y las dependencias de producción instaladas.
-3. Configura HTTPS y conserva el host y esquema públicos en el proxy. Tras conectar el dominio, comprueba los redireccionamientos al dominio canónico `https://dakude.es` y prueba el formulario desde esa URL.
-4. Comprueba los dos buzones, el remitente y la recepción de un envío de prueba. Configura SPF, DKIM y DMARC según las indicaciones del proveedor y verifica que no se afecte al correo existente. Protege las vistas previas de acceso público e indexación.
-5. Valida en producción la URL canónica, [el sitemap](src/pages/sitemap.xml.ts), [el archivo robots](src/pages/robots.txt.ts) y la imagen Open Graph.
+### Vercel
 
-No se ha publicado la web ni se ha modificado el DNS o la infraestructura.
+1. Importa este repositorio en un proyecto separado del CRM. Usa el preset Astro, la raíz del repositorio, Node.js 24 y `npm run build`. Mantén activada la opción de exponer las variables de sistema: `VERCEL=1` selecciona el adaptador de Vercel.
+2. Deja el directorio de salida predeterminado para que Vercel recoja la página estática y la función `POST /api/contacto`. Puedes comprobar la compilación local con `VERCEL=1 npm run build`; el resultado queda en `.vercel/output/`.
+3. Configura las variables SMTP en el proyecto de la landing, solo en los entornos que deban enviar correo. Usa el puerto 465 o 587, según el proveedor, y no actives `CONTACT_TRUST_PROXY`: el adaptador ya obtiene la IP del cliente.
+4. Protege las vistas previas de acceso público e indexación. Tras conectar el dominio, comprueba HTTPS, los redireccionamientos a `https://dakude.es`, la URL canónica, [el sitemap](src/pages/sitemap.xml.ts), [el archivo robots](src/pages/robots.txt.ts) y la imagen Open Graph.
+5. Comprueba los dos buzones, el remitente y la recepción de un envío de prueba desde el dominio público. Configura SPF, DKIM y DMARC según el proveedor sin modificar los registros de correo que sigan en uso.
+
+### Servidor Node.js
+
+Ejecuta `npm ci` y `npm run build` con Node.js 24 sin definir `VERCEL`; arranca el servicio con `npm start`, configura `HOST` y `PORT` según el alojamiento y conserva `dist/` y las dependencias de producción instaladas.
+
+Habilita HTTPS y conserva el host y el esquema públicos en el proxy. El servidor debe poder conectar con el proveedor SMTP: un alojamiento exclusivamente estático no puede ejecutar el formulario.
 
 ## Contenido y recursos
 
