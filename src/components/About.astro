@@ -1,0 +1,73 @@
+<section class="section about" id="nosotros" aria-labelledby="about-title">
+  <div class="container about-layout">
+    <div data-reveal>
+      <p class="section-label">Nosotros</p>
+      <h2 class="section-title" id="about-title">El software debe encajar <span>en tu negocio.</span></h2>
+    </div>
+    <div class="about-body" data-reveal>
+      <p>En DAKUDE escuchamos cómo trabajas antes de escribir una línea de código. Creamos herramientas que se adaptan a tus procesos, no al revés.</p>
+      <p>Trabajamos con autónomos, pequeñas empresas y startups de toda España. Desde una aplicación sencilla hasta una plataforma completa, construimos lo que necesitas hoy con margen para evolucionar mañana.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #121712, var(--bg) 67%);
+  }
+
+  .about::after {
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: 44%;
+    width: clamp(4rem, 11vw, 10rem);
+    transform: skewX(-30deg);
+    border-inline: 1px solid #4955463d;
+    background: linear-gradient(180deg, #91ba8114, transparent);
+    content: '';
+    pointer-events: none;
+  }
+
+  .about-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(2.2rem, 7.5vw, 8rem);
+  }
+
+  h2 {
+    max-width: 13ch;
+    text-wrap: initial;
+  }
+
+  h2 span {
+    color: #a7b3a5;
+  }
+
+  .about-body {
+    display: grid;
+    max-width: 44ch;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  }
+
+  .about-body p:first-child {
+    color: var(--ink);
+  }
+
+  @media (max-width: 48rem) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .about::after {
+      left: 72%;
+    }
+  }
+</style>

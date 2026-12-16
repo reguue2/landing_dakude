@@ -1,0 +1,333 @@
+---
+import { site } from '../content/site';
+import { contactLimits } from '../lib/contact';
+
+const addresses = [
+  { label: 'General', email: site.email },
+  { label: 'Proyectos', email: site.commercialEmail },
+];
+---
+
+<section class="section contact-section" id="contacto" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-panel">
+      <div class="contact-copy" data-reveal>
+        <p class="section-label">Contacto</p>
+        <h2 class="section-title contact-title" id="contact-title">¿Qué necesita <span>tu negocio?</span></h2>
+        <p class="section-intro contact-intro">
+          Cuéntanos qué tienes en mente, qué problema quieres resolver o qué herramienta necesitas.
+          Hablemos de cómo convertirlo en una solución tecnológica adaptada a ti.
+        </p>
+        <address class="contact-addresses">
+          {addresses.map(({ label, email }) => (
+            <a class="contact-address" href={`mailto:${email}`}>
+              <span class="address-label">{label}</span>
+              <span>{email}</span>
+            </a>
+          ))}
+        </address>
+      </div>
+
+      <form class="contact-form" action="/api/contacto" method="post" aria-label="Formulario de contacto"
+        aria-describedby="contact-privacy" data-contact-form hidden>
+        <div class="contact-field-pair">
+          <label class="contact-field" for="contact-name">
+            <span>Nombre</span>
+            <input id="contact-name" name="nombre" autocomplete="name" maxlength={contactLimits.nombre} required />
+          </label>
+          <label class="contact-field" for="contact-email">
+            <span>Correo electrónico</span>
+            <input id="contact-email" name="correo" type="email" autocomplete="email"
+              maxlength={contactLimits.correo} required />
+          </label>
+        </div>
+
+        <label class="contact-field" for="contact-project">
+          <span>Descripción del proyecto</span>
+          <textarea id="contact-project" name="proyecto" rows="5" maxlength={contactLimits.proyecto}
+            placeholder="¿Qué te gustaría crear, mejorar o automatizar?" required></textarea>
+        </label>
+
+        <div class="contact-trap" aria-hidden="true">
+          <label for="contact-website">Sitio web</label>
+          <input id="contact-website" type="text" name="website" autocomplete="off" tabindex="-1" />
+        </div>
+
+        <p class="contact-privacy" id="contact-privacy">Usaremos estos datos solo para responder a tu mensaje.</p>
+        <button class="button button--primary contact-submit" type="submit">Enviar mensaje</button>
+        <p class="contact-status" role="status" aria-atomic="true" data-contact-status></p>
+      </form>
+
+      <noscript>
+        <p class="contact-noscript">Para usar el formulario, activa JavaScript. También puedes escribirnos directamente a través de los correos indicados.</p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-contact-status]');
+
+  if (form && submitButton && status) {
+    const showStatus = (message: string, state: 'pending' | 'success' | 'error') => {
+      status.textContent = message;
+      status.dataset.state = state;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      const fields = Object.fromEntries(new FormData(form));
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      showStatus('Enviando mensaje…', 'pending');
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 35000);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields),
+          signal: controller.signal,
+        });
+        const payload: { ok?: boolean; message?: string } = await response.json();
+
+        if (response.ok && payload.ok === true) {
+          form.reset();
+          showStatus(payload.message ?? 'Tu mensaje se ha enviado.', 'success');
+        } else {
+          showStatus(payload.message ?? 'No hemos podido confirmar el envío.', 'error');
+        }
+      } catch {
+        showStatus('No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos por correo.', 'error');
+      } finally {
+        clearTimeout(timeout);
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+      }
+    });
+
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .contact-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding: clamp(1.5rem, 5vw, 5rem);
+    border: 1px solid #354433;
+    background:
+      radial-gradient(ellipse at 2% 110%, #233d1f 0, transparent 62%),
+      var(--surface);
+  }
+
+  .contact-panel::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: repeating-linear-gradient(123deg, transparent 0 42px, #82b984 43px 44px);
+    mask-image: radial-gradient(ellipse at 5% 110%, #0003 0%, transparent 58%);
+  }
+
+  .contact-panel::after {
+    position: absolute;
+    inset: -1px auto auto -1px;
+    width: clamp(2.5rem, 10vw, 9.5rem);
+    height: 2px;
+    background: var(--accent);
+    content: '';
+  }
+
+  .contact-title {
+    margin: 1.15rem 0 1.3rem;
+    font-size: clamp(2.5rem, 5.3vw, 5.65rem);
+    line-height: 0.97;
+    text-wrap: initial;
+  }
+
+  .contact-title span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .contact-intro {
+    max-width: 39ch;
+    margin: 0;
+  }
+
+  .contact-addresses {
+    display: grid;
+    max-width: 26rem;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid #9aab9638;
+    font-style: normal;
+  }
+
+  .contact-address {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.2rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid #9aab9638;
+    color: var(--ink);
+    font-size: 0.95rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 180ms ease;
+  }
+
+  .contact-address:hover {
+    color: var(--accent);
+  }
+
+  .address-label {
+    color: var(--muted);
+    font: 0.75rem var(--mono);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .contact-form {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: clamp(1.15rem, 2.7vw, 2.25rem);
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .contact-form[hidden] {
+    display: none;
+  }
+
+  .contact-field-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-field {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .contact-field :is(input, textarea) {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #3d473e;
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: border-color 180ms ease;
+  }
+
+  .contact-field :is(input, textarea):hover {
+    border-color: #687768;
+  }
+
+  .contact-field :is(input, textarea):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .contact-field textarea {
+    resize: vertical;
+  }
+
+  .contact-field textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .contact-privacy,
+  .contact-status,
+  .contact-noscript {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .contact-status:empty {
+    position: absolute;
+  }
+
+  .contact-status[data-state='success'] {
+    color: var(--accent);
+  }
+
+  .contact-status[data-state='error'] {
+    color: #ffb9ad;
+  }
+
+  .contact-submit {
+    justify-self: start;
+    cursor: pointer;
+  }
+
+  .contact-submit:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
+
+  .contact-trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  @media (max-width: 940px) {
+    .contact-field-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .contact-panel {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .contact-field-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-submit {
+      justify-self: stretch;
+    }
+
+    .contact-panel {
+      padding: 1.25rem;
+    }
+
+    .contact-field-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

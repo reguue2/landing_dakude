@@ -1,0 +1,667 @@
+---
+const services = [
+  {
+    id: 'software',
+    title: 'Software a medida',
+    description: 'Construimos herramientas y sistemas para resolver necesidades concretas de tu negocio, sin las limitaciones de las soluciones genéricas.',
+  },
+  {
+    id: 'applications',
+    title: 'Aplicaciones web',
+    description: 'Creamos aplicaciones accesibles desde cualquier dispositivo, adaptadas a tus procesos, tus usuarios y tus objetivos.',
+  },
+  {
+    id: 'ai',
+    title: 'Inteligencia artificial',
+    description: 'Desarrollamos asistentes, agentes y chatbots que automatizan tareas y te ayudan a gestionar mejor tu negocio.',
+  },
+  {
+    id: 'management',
+    title: 'CRM y ERP personalizados',
+    description: 'Reunimos clientes, operaciones, información y procesos en una única plataforma de gestión adaptada a tu empresa.',
+  },
+  {
+    id: 'integrations',
+    title: 'Integraciones y APIs',
+    description: 'Conectamos las herramientas que ya utilizas para que trabajen juntas y puedas reducir tareas manuales y duplicidades.',
+  },
+  {
+    id: 'web',
+    title: 'Desarrollo web',
+    description: 'Diseñamos y desarrollamos webs modernas y profesionales, alineadas con lo que necesitas y con la identidad de tu empresa.',
+  },
+] as const;
+---
+
+<section class="section services" id="servicios" aria-labelledby="services-title">
+  <div class="container">
+    <header class="services-heading" data-reveal>
+      <div>
+        <p class="section-label">Servicios</p>
+        <h2 class="section-title" id="services-title">Lo que podemos construir.</h2>
+      </div>
+      <p class="section-intro">
+        Tanto si quieres digitalizar un proceso como crear algo desde cero, construimos la herramienta que necesitas.
+      </p>
+    </header>
+
+    <div class="service-grid">
+      {services.map(({ id, title, description }) => (
+        <article class:list={['service', `service--${id}`]} data-reveal>
+          <div class="artwork" aria-hidden="true">
+            {id === 'software' && (
+              <div class="modules">
+                <div class="module module--tasks">
+                  <span class="module-icon module-icon--tasks"></span>
+                  Tareas
+                </div>
+                <div class="module module--rules">
+                  <span class="module-icon module-icon--rules"></span>
+                  Reglas
+                </div>
+                <div class="module module--data">
+                  <span class="module-icon module-icon--data"></span>
+                  Datos
+                </div>
+              </div>
+            )}
+
+            {id === 'applications' && (
+              <div class="app-window demo-window">
+                <div class="window-bar">Panel de trabajo</div>
+                <div class="app-board">
+                  <div class="task-column">
+                    <span>Pendientes</span>
+                    <i class="wire-task"></i>
+                    <i class="wire-task"></i>
+                  </div>
+                  <div class="task-column">
+                    <span>En marcha</span>
+                    <i class="wire-task wire-task--active"></i>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {id === 'ai' && (
+              <div class="conversation">
+                <span class="message message--request">Resume estas tareas.</span>
+                <span class="message message--answer"><i></i> Resumen preparado</span>
+              </div>
+            )}
+
+            {id === 'management' && (
+              <div class="management-window demo-window">
+                <div class="window-bar">Gestión</div>
+                <div class="management-layout">
+                  <div class="management-sidebar">
+                    <span>Clientes</span>
+                    <span>Operaciones</span>
+                    <span>Actividad</span>
+                  </div>
+                  <div class="management-table">
+                    {Array.from({ length: 3 }, () => (
+                      <div class="record"><i></i><i></i><b></b></div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {id === 'integrations' && (
+              <div class="integration-flow">
+                <div class="flow-node">Ventas</div>
+                <i class="flow-connector"></i>
+                <div class="flow-node flow-node--api">API</div>
+                <i class="flow-connector"></i>
+                <div class="flow-node">Gestión</div>
+              </div>
+            )}
+
+            {id === 'web' && (
+              <div class="web-composition">
+                <div class="site-preview demo-window">
+                  <div class="window-bar"></div>
+                  <div class="site-content"><i></i><i></i><b></b></div>
+                </div>
+                <div class="phone-preview">
+                  <div class="site-content"><i></i><i></i><b></b></div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="service-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="demo-caption">Ilustraciones conceptuales de nuestros servicios.</p>
+  </div>
+</section>
+
+<style>
+  .services {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .services-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.43fr);
+    gap: clamp(1.25rem, 4vw, 4.5rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 5vw, 3.75rem);
+  }
+
+  .services-heading .section-title {
+    margin-bottom: 0;
+  }
+
+  .services-heading .section-intro {
+    margin: 0 0 0.2em;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .service {
+    --demo-line: #39433a;
+    --demo-surface: #161c18;
+    --demo-text: #c2cec2;
+    --demo-accent: var(--accent-hover);
+    grid-column: span 4;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .service--software,
+  .service--web {
+    grid-column: span 5;
+  }
+
+  .service--ai,
+  .service--integrations {
+    grid-column: span 3;
+  }
+
+  .service-copy {
+    padding: clamp(1.25rem, 2.4vw, 1.8rem);
+  }
+
+  .service-copy h3 {
+    margin: 0 0 0.55rem;
+    color: var(--ink);
+    font: 600 clamp(1.35rem, 2.05vw, 1.7rem)/1.07 var(--display);
+    letter-spacing: -0.035em;
+  }
+
+  .service-copy p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.58;
+    font-size: 1rem;
+    max-width: 45ch;
+  }
+
+  .artwork {
+    display: grid;
+    place-items: center;
+    min-height: 8.5rem;
+    height: clamp(8.5rem, 12.5vw, 11rem);
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--demo-text);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 105%, #263427b8, transparent 70%),
+      radial-gradient(circle, #7483712b 1px, transparent 1px) center / 14px 14px,
+      #101411;
+    font: 500 0.75rem/1.1 var(--mono);
+  }
+
+  .service--software .artwork,
+  .service--web .artwork {
+    background:
+      linear-gradient(126deg, transparent 48%, #9af6210c 48.2% 63%, transparent 63.2%),
+      radial-gradient(ellipse at 65% 85%, #263e29, transparent 75%),
+      radial-gradient(circle, #7483712e 1px, transparent 1px) center / 14px 14px,
+      #101411;
+  }
+
+  .demo-caption {
+    margin: 0.85rem 0 0;
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .modules {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.35rem, 1vw, 0.85rem);
+    position: relative;
+    max-width: calc(100% - 1.25rem);
+  }
+
+  .modules::before {
+    content: '';
+    position: absolute;
+    inset-inline: -0.55rem;
+    top: 50%;
+    border-top: 1px dashed #627862;
+    z-index: -1;
+  }
+
+  .module {
+    display: grid;
+    gap: 0.65rem;
+    align-content: end;
+    padding: 0.75rem clamp(0.65rem, 1.75vw, 1.15rem);
+    min-height: 4.7rem;
+    min-width: 4.4rem;
+    background: var(--demo-surface);
+    border: 1px solid var(--demo-line);
+    border-radius: 0.3rem;
+    transition: translate 260ms ease, border-color 260ms ease;
+  }
+
+  .module--tasks {
+    translate: 0 0.5rem;
+  }
+
+  .module--rules {
+    translate: 0 -0.45rem;
+    border-color: #77aa6d;
+    color: var(--demo-accent);
+    background-color: #233726;
+  }
+
+  .module--data {
+    translate: 0 0.35rem;
+  }
+
+  .module-icon {
+    display: grid;
+    place-items: start;
+    height: 1rem;
+    width: 1.28rem;
+    color: #788f7a;
+  }
+
+  .module-icon--tasks,
+  .module-icon--data {
+    background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 5px);
+  }
+
+  .module-icon--data {
+    border-inline: 1px solid currentColor;
+  }
+
+  .module-icon--rules {
+    color: var(--demo-accent);
+    background:
+      linear-gradient(to right, currentColor 1px, transparent 1px) center / 5px 5px,
+      linear-gradient(currentColor 1px, transparent 1px) center / 5px 5px;
+    width: 1rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    rotate: -9deg;
+  }
+
+  .demo-window {
+    border: 1px solid var(--demo-line);
+    border-radius: 0.4rem;
+    overflow: hidden;
+    background: var(--demo-surface);
+    box-shadow: 0 12px 25px #05080595;
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 1.7rem;
+    padding-inline: 0.65rem;
+    border-bottom: 1px solid var(--demo-line);
+  }
+
+  .window-bar::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    background: #749374;
+    box-shadow: 5px 0 #749374, 10px 0 #749374;
+    margin-right: 0.7rem;
+    border-radius: 50%;
+  }
+
+  .app-window {
+    width: min(15.75rem, calc(100% - 1.5rem));
+    transform: rotate(-4deg) translateY(0.2rem);
+    transition: transform 280ms ease;
+  }
+
+  .app-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    padding: 0.6rem;
+  }
+
+  .task-column {
+    display: grid;
+    align-content: start;
+    gap: 0.28rem;
+    line-height: 1.3;
+  }
+
+  .wire-task {
+    display: flex;
+    align-items: center;
+    padding-left: 0.35rem;
+    height: 0.88rem;
+    border: 1px solid var(--demo-line);
+    border-radius: 0.16rem;
+  }
+
+  .wire-task::before {
+    content: '';
+    width: 45%;
+    height: 2px;
+    background: #647968;
+  }
+
+  .wire-task--active {
+    border-color: #547b50;
+    background: #27392a;
+    transition: translate 280ms ease;
+  }
+
+  .wire-task--active::before {
+    background: var(--demo-accent);
+  }
+
+  .conversation {
+    width: min(13.3rem, calc(100% - 1.25rem));
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+  }
+
+  .message {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    max-width: 100%;
+    padding: 0.64rem;
+    border: 1px solid var(--demo-line);
+    border-radius: 0.36rem;
+    background: var(--demo-surface);
+    line-height: 1.25;
+  }
+
+  .message--request {
+    justify-self: end;
+    border-end-end-radius: 0;
+  }
+
+  .message--answer {
+    color: var(--demo-accent);
+    border-color: #597854;
+    border-end-start-radius: 0;
+    transition: translate 280ms ease;
+  }
+
+  .message--answer i {
+    width: 0.35rem;
+    height: 0.35rem;
+    flex: none;
+    background: currentColor;
+    rotate: 45deg;
+  }
+
+  .management-window {
+    width: min(16rem, calc(100% - 1.5rem));
+    transition: translate 280ms ease;
+  }
+
+  .management-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+  }
+
+  .management-sidebar {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
+    border-right: 1px solid var(--demo-line);
+  }
+
+  .management-sidebar span:first-child {
+    color: var(--demo-accent);
+  }
+
+  .management-table {
+    display: grid;
+    padding: 0.15rem 0.6rem;
+  }
+
+  .record {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr 0.4rem;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .record + .record {
+    border-top: 1px solid var(--demo-line);
+  }
+
+  .record i {
+    height: 2px;
+    background: #647968;
+  }
+
+  .record b {
+    width: 0.27rem;
+    height: 0.27rem;
+    border-radius: 50%;
+    background: #789576;
+  }
+
+  .record:first-child b {
+    background: var(--demo-accent);
+  }
+
+  .integration-flow {
+    display: flex;
+    width: min(15rem, calc(100% - 1.25rem));
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flow-node {
+    display: grid;
+    place-items: center;
+    padding: 0.65rem 0.38rem;
+    border: 1px solid var(--demo-line);
+    border-radius: 0.2rem;
+    background: var(--demo-surface);
+  }
+
+  .flow-node--api {
+    padding: 1rem 0.48rem;
+    background: #233726;
+    color: var(--demo-accent);
+    border-color: #77aa6d;
+  }
+
+  .flow-connector {
+    flex: 1 1 1.3rem;
+    max-width: 2.5rem;
+    min-width: 0.3rem;
+    height: 1px;
+    background: linear-gradient(90deg, #627862, var(--demo-accent), #627862) left / 180% 100%;
+    transition: background-position 450ms ease;
+  }
+
+  .web-composition {
+    position: relative;
+    width: min(15.5rem, calc(100% - 1.5rem));
+  }
+
+  .site-preview {
+    width: 89%;
+    transform: rotate(-5deg);
+    transition: transform 280ms ease;
+  }
+
+  .site-content {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.8rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .site-content::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 20%;
+    height: 130%;
+    inset: -10% auto auto 70%;
+    border: 1px solid #90c57b;
+    background: repeating-linear-gradient(-15deg, #58814f36 0 2px, transparent 2px 6px);
+    transform: skewX(-28deg);
+  }
+
+  .site-content i {
+    width: 48%;
+    height: 0.28rem;
+    background: #91a493;
+  }
+
+  .site-content i + i {
+    width: 35%;
+    background: #607963;
+  }
+
+  .site-content b {
+    width: 2.25rem;
+    height: 0.55rem;
+    margin-top: 0.25rem;
+    background: var(--demo-accent);
+    border-radius: 0.11rem;
+  }
+
+  .phone-preview {
+    position: absolute;
+    right: 0;
+    bottom: -0.65rem;
+    width: 3.6rem;
+    height: 5.35rem;
+    padding-top: 0.38rem;
+    overflow: hidden;
+    border: 1px solid #89998a;
+    border-radius: 0.35rem;
+    background: var(--demo-surface);
+    box-shadow: 0 6px 14px #050805a0;
+    transform: rotate(7deg);
+    transition: transform 280ms ease;
+  }
+
+  .phone-preview::before {
+    content: '';
+    display: block;
+    width: 30%;
+    height: 2px;
+    margin: 0 auto;
+    background: #89998a;
+  }
+
+  .phone-preview .site-content {
+    padding: 0.55rem 0.35rem 1.75rem;
+  }
+
+  .phone-preview .site-content::before {
+    inset: 3.38rem auto auto 43%;
+    width: 28%;
+  }
+
+  .phone-preview .site-content b {
+    width: 1.1rem;
+    height: 0.3rem;
+  }
+
+  @media (hover: hover) {
+    .service:hover {
+      border-color: #4a6547;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .service:hover .module {
+      translate: 0 0;
+    }
+
+    .service:hover .app-window,
+    .service:hover .site-preview {
+      transform: rotate(-1deg);
+    }
+
+    .service:hover .wire-task--active,
+    .service:hover .message--answer {
+      translate: 0 0.19rem;
+    }
+
+    .service:hover .management-window {
+      translate: 0 -0.35rem;
+    }
+
+    .service:hover .flow-connector {
+      background-position: right;
+    }
+
+    .service:hover .phone-preview {
+      transform: translate(0.25rem, -0.25rem) rotate(4deg);
+    }
+  }
+
+  @media (max-width: 62rem) {
+    .service {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 43rem) {
+    .services-heading {
+      grid-template-columns: 1fr;
+    }
+
+    .services-heading .section-intro {
+      max-width: 50ch;
+    }
+
+    .service-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service {
+      grid-column: auto;
+    }
+
+    .demo-caption {
+      text-align: left;
+    }
+  }
+</style>

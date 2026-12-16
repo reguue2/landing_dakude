@@ -1,0 +1,121 @@
+---
+const values = [
+  {
+    title: 'Software realmente personalizado',
+    detail: 'Creamos la herramienta que necesitas, en lugar de obligarte a encajar en una solución genérica.',
+  },
+  {
+    title: 'Trato cercano y comunicación directa',
+    detail: 'Nos tomamos el tiempo de entender tu negocio y hablamos contigo con claridad durante el proyecto.',
+  },
+  {
+    title: 'Soluciones que pueden crecer contigo',
+    detail: 'Pensamos en lo que necesitas hoy y en cómo incorporar nuevas funciones más adelante.',
+  },
+  {
+    title: 'Más allá de la entrega',
+    detail: 'Ofrecemos mantenimiento y soporte para acompañar la evolución de tu software.',
+  },
+];
+---
+
+<section class="section values" aria-labelledby="values-title">
+  <div class="container values-layout">
+    <div data-reveal>
+      <p class="section-label">Por qué DAKUDE</p>
+      <h2 class="section-title" id="values-title">Tecnología hecha para ti.</h2>
+    </div>
+    <ul class="value-list" role="list" data-reveal>
+      {values.map(({ title, detail }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .values {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-block: 1px solid #2c382d;
+    background: #e4ecdf;
+    color: #141d13;
+  }
+
+  .values::before {
+    position: absolute;
+    z-index: -1;
+    top: -18%;
+    bottom: -18%;
+    left: 35%;
+    width: 23%;
+    transform: skewX(-30deg);
+    border-inline: 1px solid #b8c5b2;
+    background: linear-gradient(180deg, #cfdec9, transparent);
+    content: '';
+  }
+
+  .values-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: clamp(2.5rem, 8vw, 8rem);
+  }
+
+  .values .section-label {
+    color: #246615;
+  }
+
+  h2 {
+    max-width: 10ch;
+    text-wrap: initial;
+  }
+
+  .value-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.25rem, 3.75vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-top: 1rem;
+    border-top: 1px solid #aebda8;
+  }
+
+  li h3 {
+    max-width: 22ch;
+    font-size: clamp(1.125rem, 1.75vw, 1.45rem);
+    letter-spacing: -0.039em;
+    line-height: 1.2;
+  }
+
+  li p {
+    margin-top: 0.55rem;
+    color: #3c4939;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 52rem) {
+    .values-layout {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      max-width: 14ch;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .value-list {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

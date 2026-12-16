@@ -1,0 +1,320 @@
+---
+import { site } from '../content/site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="section-label">Desarrollo de software a medida</p>
+      <h1 id="hero-title">Tu negocio es único.<br /><span>Tu software también debería serlo.</span></h1>
+      <p class="hero-intro">Desarrollamos software, aplicaciones e inteligencia artificial a medida para que tu negocio trabaje mejor.</p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="#contacto">{site.cta}</a>
+        <a class="button button--outline" href="#servicios">Descubre nuestros servicios</a>
+      </div>
+    </div>
+
+    <figure class="hero-figure" data-hero-figure aria-hidden="true">
+      <div class="figure-grid"></div>
+      <div class="figure-ring"></div>
+      <div class="figure-axis"></div>
+      <div class="figure-cross figure-cross--top"></div>
+      <div class="figure-cross figure-cross--bottom"></div>
+      <div class="mark-stage">
+        <div class="mark-layer mark-metal"></div>
+        <div class="mark-layer mark-green"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const tilt = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+  const figure = document.querySelector<HTMLElement>('[data-hero-figure]');
+
+  if (figure && tilt.matches) {
+    figure.addEventListener('pointermove', (event) => {
+      if (!tilt.matches || event.pointerType !== 'mouse') return;
+      const bounds = figure.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      figure.style.setProperty('--tilt-x', `${y * -13}deg`);
+      figure.style.setProperty('--tilt-y', `${x * 17}deg`);
+    });
+
+    const resetTilt = () => {
+      figure.style.removeProperty('--tilt-x');
+      figure.style.removeProperty('--tilt-y');
+    };
+
+    figure.addEventListener('pointerleave', resetTilt);
+    tilt.addEventListener('change', resetTilt);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 86% 44%, #1a251b 0%, transparent 51%);
+  }
+
+  .hero-grid {
+    display: grid;
+    min-height: min(45rem, calc(100svh - var(--header-height)));
+    grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.75rem, 3.9vw, 3.5rem);
+    padding-block: clamp(4.5rem, 6.35vw, 6.5rem);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    max-width: 14.5ch;
+    margin-top: clamp(1.1rem, 2vw, 1.7rem);
+    font-size: clamp(3.1rem, 5.02vw, 5.25rem);
+    font-weight: 600;
+    letter-spacing: -0.078em;
+    line-height: 0.99;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .hero-intro {
+    max-width: 46ch;
+    margin-top: clamp(1.4rem, 2.4vw, 2rem);
+    color: #b7c0b5;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 2rem;
+  }
+
+  .hero-figure {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 24rem;
+    max-height: 35.5rem;
+    aspect-ratio: 1.04;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #354135;
+    background: radial-gradient(ellipse at 52% 59%, #223625 0%, #161e17 38%, #111612 71%);
+    perspective: 78rem;
+  }
+
+  .figure-grid, .figure-axis, .figure-ring {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .figure-grid {
+    inset: 0;
+    background-image:
+      linear-gradient(to right, #7a9a7a22 1px, transparent 1px),
+      linear-gradient(to bottom, #7a9a7a22 1px, transparent 1px);
+    background-position: center;
+    background-size: 2rem 2rem;
+    mask-image: radial-gradient(ellipse, #000 32%, #0008 79%, transparent);
+  }
+
+  .figure-ring {
+    width: 76%;
+    aspect-ratio: 1;
+    border: 1px solid #8ca78a37;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.6rem #a1c0980b, inset 0 0 0 1.6rem #a1c0980b;
+  }
+
+  .figure-axis {
+    inset: -10% auto -10% 47%;
+    width: 13%;
+    transform: skewX(-30deg);
+    border: 1px solid #85b77924;
+    background: linear-gradient(transparent, #8eea7030, transparent);
+  }
+
+  .figure-cross {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: solid #80917b;
+  }
+
+  .figure-cross--top {
+    top: 1rem;
+    left: 1rem;
+    border-width: 1px 0 0 1px;
+  }
+
+  .figure-cross--bottom {
+    right: 1rem;
+    bottom: 1rem;
+    border-width: 0 1px 1px 0;
+  }
+
+  .mark-stage {
+    position: relative;
+    width: 82%;
+    aspect-ratio: 151 / 106;
+    transform: translate(-1%, -1%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 230ms ease-out;
+  }
+
+  .mark-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mark-layer::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    mask: var(--mark-image) center / contain no-repeat;
+  }
+
+  .mark-metal {
+    --mark-image: url('/brand/mark-metal.webp');
+    --entry-x: 9%;
+    --entry-y: -7%;
+    filter: drop-shadow(1px 2px #c0cdbb) drop-shadow(2px 3px #768171) drop-shadow(4px 5px #354034) drop-shadow(9px 16px 13px #050805c9);
+  }
+
+  .mark-metal::before {
+    background: linear-gradient(164deg, #f8fff4 9%, #d7e4d4 52%, #99ad98);
+  }
+
+  .mark-green {
+    --mark-image: url('/brand/mark-green.webp');
+    --entry-x: -12%;
+    --entry-y: 10%;
+    filter: drop-shadow(1px 2px #569246) drop-shadow(2px 3px #318523) drop-shadow(4px 5px #204419) drop-shadow(9px 15px 11px #080f06d9);
+  }
+
+  .mark-green::before {
+    background: linear-gradient(148deg, #a5f585, #66e33e 61%, #3cc619);
+  }
+
+  @keyframes assemble {
+    from {
+      opacity: 0;
+      transform: translate3d(var(--entry-x), var(--entry-y), 40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mark-light {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mark-layer {
+      animation: assemble 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .mark-green {
+      animation-delay: 105ms;
+    }
+
+    .mark-metal::before {
+      background-image: linear-gradient(110deg, transparent 32%, #fff8 47%, transparent 59%),
+        linear-gradient(164deg, #f8fff4 9%, #d7e4d4 52%, #99ad98);
+      background-size: 235% 100%, 100% 100%;
+      animation: mark-light 1.25s 300ms ease-out both;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .hero-grid {
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 5.8vw, 4.5rem);
+    }
+
+    .hero-figure {
+      min-height: 21rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-grid {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding-block: 2.8rem 2.25rem;
+    }
+
+    h1 {
+      max-width: 15ch;
+      font-size: clamp(2.375rem, 9.6vw, 4.55rem);
+    }
+
+    .hero-intro {
+      max-width: 35ch;
+    }
+
+    .hero-actions {
+      margin-top: 1.35rem;
+    }
+
+    .hero-figure {
+      min-height: 0;
+      max-height: 28rem;
+      aspect-ratio: 1.37;
+    }
+
+    .mark-stage {
+      width: min(75%, 26rem);
+    }
+  }
+
+  @media (max-width: 31rem) {
+    .hero .section-label {
+      font-size: 0.73rem;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 25rem;
+    }
+
+    .hero-actions .button--outline {
+      min-height: 2.75rem;
+      justify-self: center;
+      padding-block: 0.4rem;
+      border-color: transparent;
+      text-decoration: underline;
+      text-decoration-color: #687365;
+      text-underline-offset: 0.3em;
+    }
+
+    .hero-actions .button--outline:hover {
+      background: transparent;
+      text-decoration-color: var(--accent);
+    }
+  }
+</style>
